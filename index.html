@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MobileMart | Phones, Covers and Tempered Glass</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Base ===== */
+:root{--ink:#14213d;--blue:#2447f9;--sun:#ffb703;--mist:#f2f5ff;--line:#dde3f3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:15px/1.6 Sora,system-ui,sans-serif;color:var(--ink);background:#fff}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,92%);margin:auto}
+section{padding:60px 0;scroll-margin-top:110px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:24px;line-height:1.25}
+.btn{display:inline-block;border:2px solid var(--blue);background:var(--blue);color:#fff;padding:9px 20px;border-radius:30px;font:600 .85rem Sora,system-ui,sans-serif;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.alt{background:#fff;color:var(--blue)}
+input,textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* ===== Header ===== */
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 0}
+.logo{font-size:1.4rem;font-weight:800;color:var(--blue)}
+.bar input{flex:1;min-width:0}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;padding-bottom:10px;font-size:.85rem}
+nav a:hover{color:var(--blue)}
+.icon{background:var(--mist);border:0;border-radius:30px;padding:9px 14px;cursor:pointer;font:600 .9rem Sora,sans-serif;color:var(--ink)}
+#menu{display:none}
+
+/* ===== Hero and banners ===== */
+.hero{background:linear-gradient(90deg,rgba(10,18,45,.92),rgba(10,18,45,.45)),url("https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1600&q=80") center/cover,var(--ink);color:#fff;padding:100px 0}
+.hero h1{max-width:720px}
+.hero p{max-width:540px;margin:18px 0 28px}
+.hero .btn{margin:0 8px 8px 0}
+.offer{background:var(--sun);border-radius:28px;padding:44px 24px;text-align:center}
+.offer h2{margin-bottom:8px}
+.offer p{margin-bottom:20px}
+
+/* ===== Cards ===== */
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(36,71,249,.14)}
+.card img{width:100%;height:220px;object-fit:cover;background:var(--mist)}
+.body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body .row{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.price b{font-size:1.25rem}
+.price s{color:#6b7390;margin:0 8px}
+.price span{color:#087f5b;font-weight:600}
+.stars{color:#d98e00}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tint{background:var(--mist)}
+.tint .card{background:#fff}
+.why{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.why div{font-size:2rem}
+.why h3{font-size:1rem}
+.why p{font-size:.9rem;line-height:1.5}
+
+/* ===== Contact, footer, cart ===== */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+form{display:grid;gap:12px}
+#formMsg{font-weight:600}
+footer{background:var(--ink);color:#dbe1f5;padding:44px 0 20px}
+footer .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer a{display:block}
+footer .social{display:flex;gap:14px;margin-top:10px}
+#cart{position:fixed;top:0;right:0;width:min(360px,100%);height:100%;background:#fff;box-shadow:-8px 0 30px #0003;padding:22px;overflow:auto;z-index:20;display:none}
+#cart.open{display:block}
+.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item button{border:0;background:none;color:#c92a2a;cursor:pointer}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:30px;display:none;z-index:30;white-space:nowrap}
+
+/* ===== Responsive ===== */
+@media(max-width:700px){
+ .bar{flex-wrap:wrap;gap:10px}
+ .logo{margin-right:auto}
+ .bar input{order:3;flex-basis:100%}
+ #menu{display:block}
+ nav{display:none;flex-direction:column;align-items:center;gap:12px}
+ nav.open{display:flex}
+ .two{grid-template-columns:1fr}
+ .hero{padding:64px 0}
+ section{scroll-margin-top:130px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+ <div class="wrap bar">
+  <a href="#home" class="logo">📱 MobileMart</a>
+  <input id="search" type="search" placeholder="Search phones, covers, glass" aria-label="Search products">
+  <button class="icon" id="cartBtn" aria-label="Open cart">🛒 <span id="count">0</span></button>
+  <button class="icon" id="menu" aria-label="Open menu">☰</button>
+ </div>
+ <nav id="nav">
+  <a href="#home">Home</a>
+  <a href="#products" data-filter="phone">Mobile Phones</a>
+  <a href="#products" data-filter="cover">Mobile Covers</a>
+  <a href="#products" data-filter="glass">Tempered Glass</a>
+  <a href="#about">About Us</a>
+  <a href="#contact">Contact Us</a>
+ </nav>
+</header>
+
+<main>
+<!-- ===== Hero ===== -->
+<section class="hero" id="home">
+ <div class="wrap">
+  <h1>Everything Your Smartphone Needs, All in One Place!</h1>
+  <p>Discover the latest smartphones, stylish phone covers, and premium screen protection at prices you'll love.</p>
+  <a class="btn" href="#products" data-filter="all">Shop Now</a>
+  <a class="btn alt" href="#categories">Explore Collection</a>
+ </div>
+</section>
+
+<!-- ===== Categories ===== -->
+<section id="categories">
+ <div class="wrap">
+  <h2>Shop by category</h2>
+  <div class="grid" id="cats"></div>
+ </div>
+</section>
+
+<!-- ===== Featured products ===== -->
+<section id="products" class="tint">
+ <div class="wrap">
+  <h2>Featured products</h2>
+  <div class="filters">
+   <button class="btn" data-filter="all">All</button>
+   <button class="btn alt" data-filter="phone">Phones</button>
+   <button class="btn alt" data-filter="cover">Covers</button>
+   <button class="btn alt" data-filter="glass">Tempered Glass</button>
+  </div>
+  <div class="grid" id="list"></div>
+  <p id="empty" hidden>No products match your search. Try “cover” or “Redmi”, or choose All.</p>
+ </div>
+</section>
+
+<!-- ===== Why choose us ===== -->
+<section>
+ <div class="wrap">
+  <h2>Why shop with MobileMart?</h2>
+  <div class="grid why" id="why"></div>
+ </div>
+</section>
+
+<!-- ===== Special offer ===== -->
+<section>
+ <div class="wrap offer">
+  <h2>Upgrade Your Smartphone Experience!</h2>
+  <p>Get amazing deals on mobile phones, stylish covers, and premium tempered glass.</p>
+  <a class="btn" href="#products" data-filter="all">Shop Now</a>
+ </div>
+</section>
+
+<!-- ===== Reviews (sample text: replace with real customer reviews) ===== -->
+<section class="tint">
+ <div class="wrap">
+  <h2>What our customers say</h2>
+  <div class="grid">
+   <div class="card"><div class="body"><span class="stars">★★★★★</span><p>“My new phone arrived well packed, and the team helped me pick the right cover too.”</p><b>Priya Sharma</b></div></div>
+   <div class="card"><div class="body"><span class="stars">★★★★☆</span><p>“The tempered glass fits neatly and touch works smoothly. Good value for the price.”</p><b>Rahul Patil</b></div></div>
+   <div class="card"><div class="body"><span class="stars">★★★★★</span><p>“Loved the silicone cover. It feels soft in the hand and still looks new.”</p><b>Ayesha Khan</b></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about">
+ <div class="wrap">
+  <h2>About MobileMart</h2>
+  <p>Your phone goes everywhere with you, so choosing it, and looking after it, should be easy. MobileMart brings quality smartphones, stylish covers and dependable screen protection together at prices that respect your budget.</p>
+  <p>Whether you're buying your first smartphone or giving an old favourite a fresh look, we're happy to help you find what fits. Welcome, and happy browsing!</p>
+ </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact" class="tint">
+ <div class="wrap two">
+  <div>
+   <h2>Contact us</h2>
+   <p>Not sure which cover or glass fits your model? Send us a message.</p>
+   <p>✉️ support@mobilemart.example<br>📞 +91 00000 00000<br>📍 Shop No. 1, Your Street, Your City, PIN 000000</p>
+  </div>
+  <form id="form" novalidate>
+   <input id="name" placeholder="Your name" aria-label="Your name">
+   <input id="email" type="email" placeholder="Email address" aria-label="Email address">
+   <input id="phone" type="tel" placeholder="10-digit phone number" aria-label="Phone number">
+   <textarea id="message" rows="4" placeholder="How can we help?" aria-label="Message"></textarea>
+   <button class="btn">Submit message</button>
+   <p id="formMsg" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+ <div class="wrap">
+  <div class="grid">
+   <div><b class="logo" style="color:#fff">📱 MobileMart</b><p>Phones and accessories, chosen with care.</p>
+    <div class="social"><a href="#" aria-label="Facebook">📘</a><a href="#" aria-label="Instagram">📷</a><a href="#" aria-label="YouTube">▶️</a><a href="#" aria-label="WhatsApp">💬</a></div></div>
+   <div><b>Quick links</b><a href="#home">Home</a><a href="#about">About Us</a><a href="#contact">Contact Us</a></div>
+   <div><b>Categories</b><a href="#products" data-filter="phone">Mobile Phones</a><a href="#products" data-filter="cover">Mobile Covers</a><a href="#products" data-filter="glass">Tempered Glass</a></div>
+   <div><b>Contact</b><p>support@mobilemart.example<br>+91 00000 00000</p></div>
+  </div>
+  <p style="margin-top:28px;text-align:center">© 2026 MobileMart. All rights reserved.</p>
+ </div>
+</footer>
+
+<!-- ===== Cart panel and message popup ===== -->
+<aside id="cart" aria-label="Shopping cart">
+ <button class="icon" id="close">✕ Close</button>
+ <h2 style="margin-top:16px">Your cart</h2>
+ <div id="items"></div>
+ <h3 id="total"></h3>
+ <p>This is a demo store, so no payment is taken.</p>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const rs = n => '₹' + n.toLocaleString('en-IN');
+const img = id => `https://images.unsplash.com/photo-${id}?w=600&q=75`;
+
+/* If an online photo fails to load, show a simple labelled drawing instead */
+function fallback(el){
+  el.onerror = null;
+  el.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><rect width="300" height="220" fill="#f2f5ff"/><rect x="108" y="25" width="84" height="155" rx="14" fill="#2447f9"/><text x="150" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#14213d">${el.alt}</text></svg>`);
+}
+const photo = (id, alt) => `<img src="${img(id)}" alt="${alt}" loading="lazy" onerror="fallback(this)">`;
+
+/* ===== Data: edit names, prices and photos here ===== */
+// [category, name, description, original price, sale price, rating, photo ID]
+const products = [
+ ['phone','Samsung Galaxy Smartphone','Looking for a new smartphone? A bright screen for everyday life.',24999,19999,4,'1610945415295-d9bbf067e59c'],
+ ['phone','iPhone Smartphone','Smooth, dependable and ready to capture your favourite moments.',69900,59999,5,'1592750475338-74b7b21085ab'],
+ ['phone','Redmi Smartphone','Handy features for calls, classes and videos without stretching your budget.',15999,12999,4,'1598327105666-5b89351aff97'],
+ ['cover','Premium Transparent Mobile Cover','Show off your phone while keeping scratches away.',399,199,4,'1601784551446-20c9e07cdbdb'],
+ ['cover','Stylish Silicone Mobile Cover','A soft, stylish cover that matches your personality.',599,299,5,'1603313011101-320f26a4f6f6'],
+ ['cover','Shockproof Mobile Cover','Cushioned corners for those little slips and bumps.',799,399,4,'1556656793-08538906a9f8'],
+ ['glass','9D Full Screen Tempered Glass','Keep your screen safe from everyday scratches.',399,149,4,'1512499617640-c74ae3a79d37'],
+ ['glass','Privacy Tempered Glass','Helps keep your chats away from side glances.',599,249,4,'1585060544812-6b45742d762f'],
+ ['glass','Premium 11D Tempered Glass','Give your phone edge-to-edge protection it deserves.',699,299,5,'1511707171634-5f897ff02aa9']
+];
+const categories = [
+ ['phone','Mobile Phones','Latest smartphones in different brands and models.',12999,'1598327105666-5b89351aff97'],
+ ['cover','Mobile Covers','Transparent, silicone, designer and shockproof covers.',199,'1601784551446-20c9e07cdbdb'],
+ ['glass','Tempered Glass','9D, 11D, privacy and full-screen protection.',149,'1512499617640-c74ae3a79d37']
+];
+const reasons = [['✅','Quality Products','Items picked for everyday reliability.'],['💰','Affordable Prices','Good choices for every budget.'],['🆕','Latest Accessories','Fresh picks for current phones.'],['🎨','Stylish Designs','Covers that feel like you.'],['😊','Customer Satisfaction','Friendly help when you need it.'],['🛍️','Easy Shopping','Search, filter and add in a few taps.']];
+
+/* ===== Render page content ===== */
+$('#cats').innerHTML = categories.map(([key,title,text,from,id]) => `<article class="card">${photo(id,title)}<div class="body"><h3>${title}</h3><p>${text}</p><p class="price">Starting at <b>${rs(from)}</b></p><div class="row"><a class="btn" href="#products" data-filter="${key}">View Products</a></div></div></article>`).join('');
+$('#why').innerHTML = reasons.map(([i,t,d]) => `<article class="card"><div class="body"><div>${i}</div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+
+let filter = 'all', cart = [];
+function showProducts(){
+  const q = $('#search').value.trim().toLowerCase();
+  const found = products.map((p,i) => [...p,i]).filter(p => (filter === 'all' || p[0] === filter) && p[1].toLowerCase().includes(q));
+  $('#list').innerHTML = found.map(([c,name,text,old,now,stars,id,i]) => `<article class="card">${photo(id,name)}<div class="body"><h3>${name}</h3><p>${text}</p><span class="stars" aria-label="${stars} out of 5 stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</span><p class="price"><b>${rs(now)}</b><s>${rs(old)}</s><span>${Math.round((old-now)/old*100)}% off</span></p><div class="row"><button class="btn alt" data-add="${i}">Add to Cart</button><button class="btn" data-buy="${i}">Buy Now</button></div></div></article>`).join('');
+  $('#empty').hidden = found.length > 0;
+}
+
+/* ===== Cart ===== */
+function showCart(){
+  $('#count').textContent = cart.length;
+  $('#items').innerHTML = cart.map((p,n) => `<div class="item"><span>${products[p][1]}<br><b>${rs(products[p][4])}</b></span><button data-remove="${n}">Remove</button></div>`).join('') || '<p>Your cart is empty. Add something you like.</p>';
+  $('#total').textContent = 'Total: ' + rs(cart.reduce((sum,p) => sum + products[p][4], 0));
+}
+let timer;
+function toast(text){
+  $('#toast').textContent = text;
+  $('#toast').style.display = 'block';
+  clearTimeout(timer);
+  timer = setTimeout(() => $('#toast').style.display = 'none', 2000);
+}
+
+/* ===== Clicks: filters, cart and menu ===== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-filter],[data-add],[data-buy],[data-remove]');
+  if (e.target.closest('nav a')) $('#nav').classList.remove('open');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.filter){
+    filter = d.filter;
+    $('#search').value = '';
+    $$('.filters .btn').forEach(b => b.classList.toggle('alt', b.dataset.filter !== filter));
+    showProducts();
+  }
+  if (d.add){ cart.push(+d.add); showCart(); toast('Added to cart'); }
+  if (d.buy){ cart.push(+d.buy); showCart(); $('#cart').classList.add('open'); }
+  if (d.remove){ cart.splice(+d.remove,1); showCart(); }
+});
+$('#cartBtn').onclick = () => $('#cart').classList.toggle('open');
+$('#close').onclick = () => $('#cart').classList.remove('open');
+$('#menu').onclick = () => $('#nav').classList.toggle('open');
+$('#search').oninput = () => {
+  filter = 'all';
+  $$('.filters .btn').forEach(b => b.classList.toggle('alt', b.dataset.filter !== 'all'));
+  showProducts();
+};
+$('#search').onkeydown = e => { if (e.key === 'Enter') $('#products').scrollIntoView(); };
+
+/* ===== Contact form validation ===== */
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const v = id => $('#'+id).value.trim();
+  let error = '';
+  if (v('name').length < 2) error = 'Enter your name.';
+  else if (!/^\S+@\S+\.\S+$/.test(v('email'))) error = 'Enter a valid email, like name@example.com.';
+  else if (!/^[6-9]\d{9}$/.test(v('phone').replace(/\D/g,'').slice(-10))) error = 'Enter a valid 10-digit mobile number.';
+  else if (v('message').length < 10) error = 'Write a message of at least 10 characters.';
+  $('#formMsg').textContent = error || 'Your details look good. This demo does not send messages yet.';
+  $('#formMsg').style.color = error ? '#c92a2a' : '#087f5b';
+  if (!error) e.target.reset();
+};
+
+showProducts();
+showCart();
+</script>
+</body>
+</html>
